@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <meta content="" id="meta-description" name="description">
+    <meta content="#C9A96E" name="theme-color">
+    <meta content="" id="meta-og-title" property="og:title">
+    <meta content="" id="meta-og-description" property="og:description">
+    <meta content="profile" property="og:type">
+    <title id="page-title"></title>
+
+    <!-- Theme init — runs before first paint to prevent flash of wrong theme -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('gp-theme');
+                var dark = saved ? saved === 'dark'
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+            } catch (_) {
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CSS CUSTOM PROPERTIES — Light & Dark Theme
+           ============================================================ */
+        :root {
+            --bg: #F8F4EF;
+            --card: rgba(255, 255, 255, 0.86);
+            --card-solid: #FFFFFF;
+            --btn-bg: rgba(255, 255, 255, 0.72);
+            --gold: #C9A96E;
+            --gold-lt: #E8D5B0;
+            --gold-dk: #9B7840;
+            --gold-sh: #F0D9A8;
+            --ink: #1C1C1E;
+            --ink2: #6B6360;
+            --ink3: #9E9A96;
+            --border: rgba(201, 169, 110, 0.22);
+            --border2: rgba(201, 169, 110, 0.50);
+            --shadow: 0 24px 64px rgba(0, 0, 0, 0.11);
+            --shadow-btn: 0 4px 20px rgba(201, 169, 110, 0.28);
+            --r-lg: 24px;
+            --r-md: 16px;
+            --r-sm: 12px;
+            --ease: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #121114;
+            --card: rgba(24, 22, 28, 0.92);
+            --card-solid: #1A181E;
+            --btn-bg: rgba(34, 32, 38, 0.84);
+            --ink: #F0EBE3;
+            --ink2: #B0A89E;
+            --ink3: #6E6A66;
+            --border: rgba(201, 169, 110, 0.16);
+            --border2: rgba(201, 169, 110, 0.34);
+            --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        }
+
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background .45s ease, color .45s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* ============================================================
+           LOADING SCREEN
+           ============================================================ */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        #loader.out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .load-mono {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            letter-spacing: .22em;
+            color: var(--gold);
+            opacity: 0;
+            animation: rise .55s ease .1s forwards;
+        }
+
+        .load-sub {
+            font-size: .6rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            margin-top: 7px;
+            opacity: 0;
+            animation: rise .55s ease .3s forwards;
+        }
+
+        .load-bar {
+            width: 110px;
+            height: 1px;
+            background: var(--gold-lt);
+            margin-top: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .load-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: sweep 1.5s ease .4s forwards;
+        }
+
+        @keyframes sweep {
+            to {
+                left: 100%;
+            }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+           BACKGROUND
+           ============================================================ */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-grad {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 75% 55% at 12% 12%, rgba(201, 169, 110, .08) 0%, transparent 65%),
+            radial-gradient(ellipse 55% 70% at 88% 88%, rgba(201, 169, 110, .06) 0%, transparent 65%);
+        }
+
+        .ptcl {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: rise-p var(--d, 13s) ease-in-out var(--t, 0s) infinite;
+        }
+
+        @keyframes rise-p {
+            0% {
+                opacity: 0;
+                transform: translateY(105vh) scale(0);
+            }
+            8% {
+                opacity: .3;
+            }
+            92% {
+                opacity: .12;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-8vh) scale(.55);
+            }
+        }
+
+        /* ============================================================
+           PAGE WRAPPER
+           ============================================================ */
+        .wrap {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 52px;
+            opacity: 0;
+            animation: fade 1s ease 1.9s forwards;
+        }
+
+        @keyframes fade {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ============================================================
+           CARD
+           ============================================================ */
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* ============================================================
+           TOP BAR
+           ============================================================ */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px 0;
+        }
+
+        .lang-pills {
+            display: flex;
+            background: var(--btn-bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-pill {
+            background: none;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: .67rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            color: var(--ink3);
+            transition: var(--ease);
+        }
+
+        .lang-pill.on {
+            background: var(--gold);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(201, 169, 110, .35);
+        }
+
+        .mode-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--btn-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: var(--ease);
+        }
+
+        .mode-btn:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-btn);
+        }
+
+        .mode-btn svg {
+            width: 15px;
+            height: 15px;
+            transition: var(--ease);
+        }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .hero {
+            padding: 22px 24px 18px;
+            text-align: center;
+        }
+
+        .hotel-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(135deg, rgba(201, 169, 110, .13), rgba(201, 169, 110, .06));
+            border: 1px solid var(--border2);
+            border-radius: 100px;
+            padding: 5px 16px;
+            margin-bottom: 22px;
+            font-size: .65rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold-dk);
+        }
+
+        [data-theme="dark"] .hotel-chip {
+            color: var(--gold);
+        }
+
+        .hotel-chip::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: dpulse 2.4s ease infinite;
+        }
+
+        @keyframes dpulse {
+            0%, 100% {
+                opacity: .5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.6);
+            }
+        }
+
+        /* Spinning gold ring around portrait */
+        .portrait-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .portrait-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(var(--gold-sh), var(--gold), var(--gold-dk), var(--gold), var(--gold-sh));
+            animation: spin 10s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .portrait-gap {
+            position: absolute;
+            inset: -1px;
+            border-radius: 50%;
+            background: var(--card-solid);
+            z-index: 1;
+            transition: background .45s ease;
+        }
+
+        .portrait {
+            position: relative;
+            z-index: 2;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-dk));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .initials {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+            pointer-events: none;
+        }
+
+
+        @keyframes opulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
+            }
+            50% {
+                box-shadow: 0 0 0 7px rgba(34, 197, 94, .0);
+            }
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.78rem;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--ink) 25%, var(--gold-dk) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="dark"] .name {
+            background: linear-gradient(135deg, var(--ink) 20%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .job-title {
+            font-size: .71rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .hotel-name {
+            font-family: 'Playfair Display', serif;
+            font-size: .84rem;
+            font-style: italic;
+            color: var(--ink2);
+        }
+
+        /* ============================================================
+           DIVIDER
+           ============================================================ */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 28px;
+        }
+
+        .div-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-lt), transparent);
+        }
+
+        .div-gem {
+            width: 6px;
+            height: 6px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           BIO
+           ============================================================ */
+        .bio {
+            padding: 0 28px 22px;
+            text-align: center;
+        }
+
+        .bio p {
+            font-family: 'Playfair Display', serif;
+            font-size: .86rem;
+            line-height: 1.72;
+            font-style: italic;
+            color: var(--ink2);
+        }
+
+        /* ============================================================
+           CONTACT BUTTONS
+           ============================================================ */
+        .contacts {
+            padding: 0 18px 18px;
+        }
+
+        .sec-lbl {
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .c-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .c-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            background: var(--btn-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            text-decoration: none;
+            color: var(--ink);
+            transition: var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .c-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+            opacity: 0;
+            transition: opacity .28s ease;
+            z-index: 0;
+        }
+
+        .c-btn:hover::after, .c-btn:active::after {
+            opacity: 1;
+        }
+
+        .c-btn:hover {
+            border-color: transparent;
+            box-shadow: var(--shadow-btn);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .c-btn:active {
+            transform: scale(.97) !important;
+            color: #fff;
+        }
+
+        @media (hover: none) {
+            .c-btn:hover {
+                transform: none;
+            }
+        }
+
+        .c-icon {
+            position: relative;
+            z-index: 1;
+            width: 19px;
+            height: 19px;
+            color: var(--gold);
+            flex-shrink: 0;
+            transition: color .28s;
+        }
+
+        .c-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .c-btn:hover .c-icon,
+        .c-btn:active .c-icon {
+            color: #fff;
+        }
+
+        .c-text {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .c-lbl {
+            display: block;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            line-height: 1.2;
+        }
+
+        .c-sub {
+            display: block;
+            font-size: .62rem;
+            color: var(--ink3);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color .28s;
+        }
+
+        .c-btn:hover .c-sub,
+        .c-btn:active .c-sub {
+            color: rgba(255, 255, 255, .76);
+        }
+
+        .c-btn.wide {
+            grid-column: span 2;
+        }
+
+        /* ============================================================
+           CTA — SAVE CONTACT
+           ============================================================ */
+        .cta-wrap {
+            padding: 0 18px 18px;
+        }
+
+        .cta-btn {
+            width: 100%;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--gold-dk) 0%, var(--gold) 50%, var(--gold-sh) 100%);
+            background-size: 200% auto;
+            border: none;
+            border-radius: var(--r-md);
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 24px rgba(201, 169, 110, .32);
+            transition: all .4s ease;
+        }
+
+        .cta-btn:hover {
+            background-position: right center;
+            box-shadow: 0 10px 34px rgba(201, 169, 110, .48);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn:active {
+            transform: scale(.98);
+        }
+
+        .cta-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           QR SECTION
+           ============================================================ */
+        .qr-section {
+            padding: 20px 18px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .qr-lbl {
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            margin-bottom: 16px;
+        }
+
+        .qr-box {
+            display: inline-flex;
+            padding: 14px;
+            background: #fff;
+            border-radius: var(--r-md);
+            box-shadow: 0 6px 26px rgba(0, 0, 0, .09);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .qr-c {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            border-color: var(--gold);
+            border-style: solid;
+        }
+
+        .qr-c.tl {
+            top: 6px;
+            left: 6px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .qr-c.tr {
+            top: 6px;
+            right: 6px;
+            border-width: 2px 2px 0 0;
+        }
+
+        .qr-c.bl {
+            bottom: 6px;
+            left: 6px;
+            border-width: 0 0 2px 2px;
+        }
+
+        .qr-c.br {
+            bottom: 6px;
+            right: 6px;
+            border-width: 0 2px 2px 0;
+        }
+
+        #qr {
+            width: 140px;
+            height: 140px;
+        }
+
+        #qr canvas, #qr img {
+            width: 140px !important;
+            height: 140px !important;
+        }
+
+        .qr-hint {
+            margin-top: 11px;
+            font-size: .7rem;
+            color: var(--ink3);
+        }
+
+        /* NFC badge */
+        .nfc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            padding: 6px 15px;
+            background: linear-gradient(135deg, rgba(201, 169, 110, .1), rgba(201, 169, 110, .04));
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: .66rem;
+            font-weight: 500;
+            letter-spacing: .08em;
+            color: var(--gold-dk);
+        }
+
+        [data-theme="dark"] .nfc-badge {
+            color: var(--gold);
+        }
+
+        .nfc-badge svg {
+            width: 13px;
+            height: 13px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .foot {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .foot svg {
+            width: 14px;
+            height: 14px;
+            color: var(--gold);
+        }
+
+        .foot span {
+            font-size: .62rem;
+            color: var(--ink3);
+            letter-spacing: .08em;
+        }
+
+        /* ============================================================
+           REDUCED MOTION
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     LOADING SCREEN
+     ================================================================ -->
+<div id="loader">
+    <div class="load-mono" id="loader-abbr">HDNA</div>
+    <div class="load-sub" id="loader-hotel">Hotel du Nord Alster</div>
+    <div class="load-bar"></div>
+</div>
+
+<!-- ================================================================
+     ANIMATED BACKGROUND
+     ================================================================ -->
+<div class="bg">
+    <div class="bg-grad"></div>
+    <!-- floating gold particles injected by JS -->
+</div>
+
+<!-- ================================================================
+     MAIN CARD
+     ================================================================ -->
+<div class="wrap">
+    <div class="card">
+
+        <!-- TOP BAR: Language switcher + Dark Mode -->
+        <div class="topbar">
+            <div class="lang-pills">
+                <button class="lang-pill on" onclick="setLang('de')">DE</button>
+                <button class="lang-pill" onclick="setLang('en')">EN</button>
+            </div>
+            <button aria-label="Toggle dark mode" class="mode-btn" onclick="toggleTheme()">
+                <svg fill="none" id="icon-sun" stroke="currentColor" stroke-linecap="round"
+                     stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"/>
+                    <line x1="12" x2="12" y1="2" y2="6"/>
+                    <line x1="12" x2="12" y1="18" y2="22"/>
+                    <line x1="4.93" x2="7.76" y1="4.93" y2="7.76"/>
+                    <line x1="16.24" x2="19.07" y1="16.24" y2="19.07"/>
+                    <line x1="2" x2="6" y1="12" y2="12"/>
+                    <line x1="18" x2="22" y1="12" y2="12"/>
+                    <line x1="4.93" x2="7.76" y1="19.07" y2="16.24"/>
+                    <line x1="16.24" x2="19.07" y1="7.76" y2="4.93"/>
+                </svg>
+                <svg fill="none" id="icon-moon" stroke="currentColor" stroke-linecap="round"
+                     stroke-linejoin="round" stroke-width="2" style="display:none" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hotel-chip" id="t-chip">Hotel du Nord Alster</div>
+
+            <div class="portrait-wrap">
+                <div class="portrait-ring"></div>
+                <div class="portrait-gap"></div>
+                <div class="portrait">
+                    <img alt="Barbara Elsäßer"
+                         onerror="this.style.display='none';document.getElementById('portrait-initials').style.display='block'"
+                         src="portrait.jpeg">
+                    <span class="initials" id="portrait-initials" style="display:none">BE</span>
+                </div>
+                <div class="online-dot"></div>
+            </div>
+
+            <h1 class="name" id="card-name">Barbara Elsäßer</h1>
+            <p class="job-title" id="t-title">Junior Guest Experience Manager</p>
+            <p class="hotel-name" id="card-hotel">Hotel du Nord Alster</p>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider">
+            <div class="div-line"></div>
+            <div class="div-gem"></div>
+            <div class="div-line"></div>
+        </div>
+
+        <!-- BIO -->
+        <div class="bio">
+            <p id="t-bio">„Creating memorable guest experiences through personalized hospitality and attention to
+                detail."</p>
+        </div>
+
+        <!-- CONTACT BUTTONS -->
+        <div class="contacts">
+            <p class="sec-lbl" id="t-contact-lbl">Kontakt aufnehmen</p>
+            <div class="c-grid">
+
+                <!-- Phone -->
+                <a class="c-btn" href="tel:+494022711411">
+                <span class="c-icon">
+                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
+                                 A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.41
+                                 A2 2 0 0 1 3.56 1h3a2 2 0 0 1 2 1.72
+                                 c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5
+                                 a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45
+                                 c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </span>
+                    <span class="c-text">
+                    <span class="c-lbl" id="t-phone-lbl">Anrufen</span>
+                    <span class="c-sub">+49 40 22711411</span>
+                </span>
+                </a>
+
+                <!-- Email -->
+                <a class="c-btn" href="mailto:ma.alster@hoteldunord.hamburg">
+                <span class="c-icon">
+                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4
+                                 c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </span>
+                    <span class="c-text">
+                    <span class="c-lbl">E-Mail</span>
+                    <span class="c-sub">ma.alster@hoteldunord.hamburg</span>
+                </span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a class="c-btn" href="https://de.linkedin.com/in/barbara-els%C3%A4%C3%9Fer-372939210"
+                   rel="noopener noreferrer" target="_blank">
+                <span class="c-icon">
+                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2
+                                 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                        <rect height="12" width="4" x="2" y="9"/>
+                        <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                </span>
+                    <span class="c-text">
+                    <span class="c-lbl">LinkedIn</span>
+                    <span class="c-sub">barbara-elsaesser</span>
+                </span>
+                </a>
+
+                <!-- Instagram -->
+                <a class="c-btn" href="https://www.instagram.com/hoteldunord_alster/"
+                   rel="noopener noreferrer" target="_blank">
+                <span class="c-icon">
+                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect height="20" rx="5" ry="5" width="20" x="2" y="2"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                    </svg>
+                </span>
+                    <span class="c-text">
+                    <span class="c-lbl">Instagram</span>
+                    <span class="c-sub">@hoteldunord_alster</span>
+                </span>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- SAVE CONTACT CTA -->
+        <div class="cta-wrap">
+            <button class="cta-btn" onclick="downloadVCard()">
+                <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                     stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <line x1="19" x2="19" y1="8" y2="14"/>
+                    <line x1="22" x2="16" y1="11" y2="11"/>
+                </svg>
+                <span id="t-cta">Kontakt speichern</span>
+            </button>
+        </div>
+
+        <!-- QR CODE -->
+        <div class="qr-section">
+            <p class="qr-lbl" id="t-qr-lbl">Visitenkarte teilen</p>
+            <div class="qr-box">
+                <div class="qr-c tl"></div>
+                <div class="qr-c tr"></div>
+                <div class="qr-c bl"></div>
+                <div class="qr-c br"></div>
+                <div id="qr"></div>
+            </div>
+            <p class="qr-hint" id="t-qr-hint">QR-Code scannen · digitale Visitenkarte</p>
+            <div>
+            <span class="nfc-badge">
+                <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                     stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 2a10 10 0 1 0 0 20"/>
+                    <path d="M12 6a6 6 0 0 0 0 12"/>
+                    <circle cx="12" cy="12" fill="currentColor" r="2" stroke="none"/>
+                </svg>
+                <span id="t-nfc">NFC-Ready · Tap to Connect</span>
+            </span>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="foot">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02
+                             12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
+            </svg>
+            <span id="t-footer">Hotel du Nord Alster</span>
+        </div>
+
+    </div><!-- /.card -->
+</div><!-- /.wrap -->
+
+<!-- ================================================================
+     QR CODE LIBRARY (qrcodejs — MIT License)
+     Für echten Offline-Betrieb: Datei herunterladen und lokal einbinden.
+     For true offline use: download file and serve locally instead.
+     https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
+     ================================================================ -->
+<script crossorigin="anonymous"
+        referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+    /* ================================================================
+       CONFIGURATION — Alle Werte hier anpassen / Edit all values here
+       ================================================================ */
+    const CONFIG = {
+        name: 'Barbara Elsäßer',
+        firstName: 'Barbara',
+        lastName: 'Elsäßer',
+        title: 'Junior Guest Experience Manager',
+        hotel: 'Hotel du Nord Alster',
+        phone: '+49 40 22711411',
+        email: 'ma.alster@hoteldunord.hamburg',
+        linkedin: 'https://de.linkedin.com/in/barbara-els%C3%A4%C3%9Fer-372939210',
+        instagram: 'https://www.instagram.com/hoteldunord_alster/',
+        address: 'Hofweg 75, 22085 Hamburg, Germany',
+        website: 'https://hoteldunord.hamburg/alster/',
+        cardUrl: window.location.href,
+    };
+
+    /* ================================================================
+       METADATA — Fills <head> tags and loader from CONFIG
+       ================================================================ */
+    (function applyMetadata() {
+        const bioText = 'Creating memorable guest experiences through personalized hospitality.';
+
+        // Derive a short hotel abbreviation from words longer than 2 chars
+        const abbr = CONFIG.hotel
+            .split(' ')
+            .filter(w => w.length > 2)
+            .map(w => w[0].toUpperCase())
+            .join('');
+
+        document.title = `${CONFIG.name} | ${CONFIG.hotel}`;
+        document.getElementById('page-title').textContent = `${CONFIG.name} | ${CONFIG.hotel}`;
+        document.getElementById('meta-description').content = `${CONFIG.name} – ${CONFIG.title} · ${CONFIG.hotel}`;
+        document.getElementById('meta-og-title').content = `${CONFIG.name} | ${CONFIG.hotel}`;
+        document.getElementById('meta-og-description').content = bioText;
+        document.getElementById('loader-hotel').textContent = CONFIG.hotel;
+        document.getElementById('card-name').textContent = CONFIG.name;
+        document.getElementById('card-hotel').textContent = CONFIG.hotel;
+        // Chip and footer use the same value — set directly so no dependency on setLang/T
+        document.getElementById('t-chip').textContent = CONFIG.hotel;
+        document.getElementById('t-title').textContent = CONFIG.title;
+        document.getElementById('t-footer').textContent = `${CONFIG.hotel}`;
+    })();
+
+    /* ================================================================
+       TRANSLATIONS (DE / EN)
+       ================================================================ */
+    const T = {
+        de: {
+            'chip': CONFIG.hotel,
+            'title': CONFIG.title,
+            'bio': '„Creating memorable guest experiences through personalized hospitality and attention to detail."',
+            'contact-lbl': 'Kontakt aufnehmen',
+            'phone-lbl': 'Anrufen',
+            'cta': 'Kontakt speichern',
+            'qr-lbl': 'Visitenkarte teilen',
+            'qr-hint': 'QR-Code scannen · digitale Visitenkarte',
+            'nfc': 'NFC-Ready · Tap to Connect',
+            'footer': `${CONFIG.hotel}`,
+        },
+        en: {
+            'chip': CONFIG.hotel,
+            'title': CONFIG.title,
+            'bio': '"Creating memorable guest experiences through personalized hospitality and attention to detail."',
+            'contact-lbl': 'Get in touch',
+            'phone-lbl': 'Call me',
+            'cta': 'Save Contact',
+            'qr-lbl': 'Share Business Card',
+            'qr-hint': 'Scan QR code · digital business card',
+            'nfc': 'NFC-Ready · Tap to Connect',
+            'footer': `${CONFIG.hotel}`,
+        },
+    };
+
+    let currentLang = 'de';
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-pill').forEach(b =>
+            b.classList.toggle('on', b.textContent.toLowerCase() === lang)
+        );
+        const t = T[lang];
+        for (const [key, val] of Object.entries(t)) {
+            const el = document.getElementById('t-' + key);
+            if (el) el.textContent = val;
+        }
+    }
+
+    /* ================================================================
+       DARK MODE TOGGLE
+       ================================================================ */
+    function applyTheme(isDark) {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        document.getElementById('icon-sun').style.display = isDark ? 'none' : '';
+        document.getElementById('icon-moon').style.display = isDark ? '' : 'none';
+    }
+
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(!isDark);
+        try {
+            localStorage.setItem('gp-theme', !isDark ? 'dark' : 'light');
+        } catch (_) {
+        }
+    }
+
+    // Sync icons to whatever the head-script already set, then watch for system changes
+    (function () {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(isDark);
+
+        // Follow system changes only when the user hasn't made a manual choice
+        try {
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            mq.addEventListener('change', e => {
+                if (!localStorage.getItem('gp-theme')) applyTheme(e.matches);
+            });
+        } catch (_) {
+        }
+    })();
+
+    /* ================================================================
+       vCARD DOWNLOAD
+       ================================================================ */
+    function downloadVCard() {
+        const vcard = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${CONFIG.name}`,
+            `N:${CONFIG.lastName};${CONFIG.firstName};;;`,
+            `TITLE:${CONFIG.title}`,
+            `ORG:${CONFIG.hotel}`,
+            `TEL;TYPE=CELL,VOICE:${CONFIG.phone}`,
+            `EMAIL;TYPE=WORK:${CONFIG.email}`,
+            `URL:${CONFIG.website}`,
+            `ADR;TYPE=WORK:;;${CONFIG.address};;;;`,
+            `X-SOCIALPROFILE;type=linkedin:${CONFIG.linkedin}`,
+            `X-SOCIALPROFILE;type=instagram:${CONFIG.instagram}`,
+            `NOTE:${CONFIG.title} · ${CONFIG.hotel}`,
+            'END:VCARD',
+        ].join('\r\n');
+
+        const blob = new Blob([vcard], {type: 'text/vcard;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = Object.assign(document.createElement('a'), {
+            href: url,
+            download: 'Barbara_Elsaesser_HDNA.vcf',
+        });
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    /* ================================================================
+       QR CODE GENERATION
+       ================================================================ */
+    function generateQR() {
+        const el = document.getElementById('qr');
+        if (typeof QRCode !== 'undefined') {
+            new QRCode(el, {
+                text: CONFIG.cardUrl,
+                width: 140,
+                height: 140,
+                colorDark: '#1C1C1E',
+                colorLight: '#FFFFFF',
+                correctLevel: QRCode.CorrectLevel.H,
+            });
+        } else {
+            // Fallback when offline and CDN not cached
+            el.innerHTML = `
+            <div style="width:140px;height:140px;display:flex;flex-direction:column;
+                        align-items:center;justify-content:center;gap:6px;
+                        font-family:Inter,sans-serif;font-size:.6rem;
+                        color:#9E9A96;text-align:center;line-height:1.5;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                     stroke="#C9A96E" stroke-width="1.5">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="3" height="3"/>
+                    <rect x="18" y="14" width="3" height="3"/>
+                    <rect x="14" y="18" width="3" height="3"/>
+                    <rect x="18" y="18" width="3" height="3"/>
+                </svg>
+                QR-Code<br>beim Deployment<br>verfügbar
+            </div>`;
+        }
+    }
+
+    /* ================================================================
+       FLOATING PARTICLE BACKGROUND
+       ================================================================ */
+    function createParticles() {
+        const bg = document.querySelector('.bg');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'ptcl';
+            const size = (Math.random() * 2.5 + 1.2).toFixed(1);
+            p.style.cssText = [
+                `width:${size}px`,
+                `height:${size}px`,
+                `left:${(Math.random() * 100).toFixed(1)}%`,
+                `--d:${(Math.random() * 9 + 10).toFixed(1)}s`,
+                `--t:${(Math.random() * 9).toFixed(1)}s`,
+            ].join(';');
+            bg.appendChild(p);
+        }
+    }
+
+    /* ================================================================
+       INIT — runs after page load
+       ================================================================ */
+    window.addEventListener('load', () => {
+        setLang(currentLang); // applies all remaining translation keys from CONFIG
+        createParticles();
+        generateQR();
+
+        // Hide loading screen after brief brand moment
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('out');
+        }, 1700);
+    });
+</script>
+
+</body>
+</html>
