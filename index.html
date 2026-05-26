@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
     <meta content="" id="meta-description" name="description">
-    <meta content="#C9A96E" name="theme-color">
+    <meta content="#4F6EF7" name="theme-color">
     <meta content="" id="meta-og-title" property="og:title">
     <meta content="" id="meta-og-description" property="og:description">
     <meta content="profile" property="og:type">
@@ -26,7 +26,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet">
 
     <style>
@@ -34,21 +34,21 @@
            CSS CUSTOM PROPERTIES — Light & Dark Theme
            ============================================================ */
         :root {
-            --bg: #F8F4EF;
-            --card: rgba(255, 255, 255, 0.86);
+            --bg: #F0F3FF;
+            --card: rgba(255, 255, 255, 0.88);
             --card-solid: #FFFFFF;
-            --btn-bg: rgba(255, 255, 255, 0.72);
-            --gold: #C9A96E;
-            --gold-lt: #E8D5B0;
-            --gold-dk: #9B7840;
-            --gold-sh: #F0D9A8;
-            --ink: #1C1C1E;
-            --ink2: #6B6360;
-            --ink3: #9E9A96;
-            --border: rgba(201, 169, 110, 0.22);
-            --border2: rgba(201, 169, 110, 0.50);
-            --shadow: 0 24px 64px rgba(0, 0, 0, 0.11);
-            --shadow-btn: 0 4px 20px rgba(201, 169, 110, 0.28);
+            --btn-bg: rgba(255, 255, 255, 0.75);
+            --accent: #4F6EF7;
+            --accent-lt: #C7D0FF;
+            --accent-dk: #2940D3;
+            --accent-sh: #E8ECFF;
+            --ink: #0F1224;
+            --ink2: #4A5080;
+            --ink3: #8890B8;
+            --border: rgba(79, 110, 247, 0.18);
+            --border2: rgba(79, 110, 247, 0.42);
+            --shadow: 0 24px 64px rgba(15, 18, 36, 0.12);
+            --shadow-btn: 0 4px 20px rgba(79, 110, 247, 0.28);
             --r-lg: 24px;
             --r-md: 16px;
             --r-sm: 12px;
@@ -56,16 +56,16 @@
         }
 
         [data-theme="dark"] {
-            --bg: #121114;
-            --card: rgba(24, 22, 28, 0.92);
-            --card-solid: #1A181E;
-            --btn-bg: rgba(34, 32, 38, 0.84);
-            --ink: #F0EBE3;
-            --ink2: #B0A89E;
-            --ink3: #6E6A66;
-            --border: rgba(201, 169, 110, 0.16);
-            --border2: rgba(201, 169, 110, 0.34);
-            --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+            --bg: #080B18;
+            --card: rgba(14, 18, 38, 0.94);
+            --card-solid: #0E1226;
+            --btn-bg: rgba(22, 28, 58, 0.86);
+            --ink: #E8ECFF;
+            --ink2: #8890B8;
+            --ink3: #4A5080;
+            --border: rgba(79, 110, 247, 0.18);
+            --border2: rgba(79, 110, 247, 0.38);
+            --shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
         }
 
         /* ============================================================
@@ -124,10 +124,11 @@
         }
 
         .load-mono {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 2.2rem;
-            letter-spacing: .22em;
-            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: .08em;
+            color: var(--accent);
             opacity: 0;
             animation: rise .55s ease .1s forwards;
         }
@@ -145,7 +146,7 @@
         .load-bar {
             width: 110px;
             height: 1px;
-            background: var(--gold-lt);
+            background: var(--accent-lt);
             margin-top: 28px;
             overflow: hidden;
             position: relative;
@@ -158,25 +159,17 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
             animation: sweep 1.5s ease .4s forwards;
         }
 
         @keyframes sweep {
-            to {
-                left: 100%;
-            }
+            to { left: 100%; }
         }
 
         @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         /* ============================================================
@@ -193,33 +186,24 @@
         .bg-grad {
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse 75% 55% at 12% 12%, rgba(201, 169, 110, .08) 0%, transparent 65%),
-            radial-gradient(ellipse 55% 70% at 88% 88%, rgba(201, 169, 110, .06) 0%, transparent 65%);
+            background:
+                radial-gradient(ellipse 75% 55% at 12% 12%, rgba(79, 110, 247, .08) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 70% at 88% 88%, rgba(79, 110, 247, .05) 0%, transparent 65%);
         }
 
         .ptcl {
             position: absolute;
             border-radius: 50%;
-            background: var(--gold);
+            background: var(--accent);
             opacity: 0;
             animation: rise-p var(--d, 13s) ease-in-out var(--t, 0s) infinite;
         }
 
         @keyframes rise-p {
-            0% {
-                opacity: 0;
-                transform: translateY(105vh) scale(0);
-            }
-            8% {
-                opacity: .3;
-            }
-            92% {
-                opacity: .12;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-8vh) scale(.55);
-            }
+            0%   { opacity: 0;   transform: translateY(105vh) scale(0); }
+            8%   { opacity: .25; }
+            92%  { opacity: .08; }
+            100% { opacity: 0;   transform: translateY(-8vh) scale(.55); }
         }
 
         /* ============================================================
@@ -238,9 +222,7 @@
         }
 
         @keyframes fade {
-            to {
-                opacity: 1;
-            }
+            to { opacity: 1; }
         }
 
         /* ============================================================
@@ -290,9 +272,9 @@
         }
 
         .lang-pill.on {
-            background: var(--gold);
+            background: var(--accent);
             color: #fff;
-            box-shadow: 0 2px 10px rgba(201, 169, 110, .35);
+            box-shadow: 0 2px 10px rgba(79, 110, 247, .35);
         }
 
         .mode-btn {
@@ -304,12 +286,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gold);
+            color: var(--accent);
             transition: var(--ease);
         }
 
         .mode-btn:hover {
-            border-color: var(--gold);
+            border-color: var(--accent);
             box-shadow: var(--shadow-btn);
         }
 
@@ -330,8 +312,8 @@
         .hotel-chip {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            background: linear-gradient(135deg, rgba(201, 169, 110, .13), rgba(201, 169, 110, .06));
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(79, 110, 247, .12), rgba(79, 110, 247, .05));
             border: 1px solid var(--border2);
             border-radius: 100px;
             padding: 5px 16px;
@@ -340,34 +322,30 @@
             font-weight: 600;
             letter-spacing: .14em;
             text-transform: uppercase;
-            color: var(--gold-dk);
+            color: var(--accent-dk);
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         [data-theme="dark"] .hotel-chip {
-            color: var(--gold);
+            color: var(--accent-lt);
         }
 
         .hotel-chip::before {
-            content: '';
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: var(--gold);
-            animation: dpulse 2.4s ease infinite;
+            content: '>';
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: .8rem;
+            line-height: 1;
+            animation: blink 1.2s step-end infinite;
         }
 
-        @keyframes dpulse {
-            0%, 100% {
-                opacity: .5;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.6);
-            }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0; }
         }
 
-        /* Spinning gold ring around portrait */
+        /* Spinning ring around portrait */
         .portrait-wrap {
             position: relative;
             display: inline-block;
@@ -378,15 +356,13 @@
             position: absolute;
             inset: -5px;
             border-radius: 50%;
-            background: conic-gradient(var(--gold-sh), var(--gold), var(--gold-dk), var(--gold), var(--gold-sh));
+            background: conic-gradient(var(--accent-sh), var(--accent), var(--accent-dk), var(--accent), var(--accent-sh));
             animation: spin 10s linear infinite;
             z-index: 0;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
         .portrait-gap {
@@ -404,7 +380,7 @@
             width: 112px;
             height: 112px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-dk));
+            background: linear-gradient(135deg, var(--accent-lt), var(--accent), var(--accent-dk));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -419,38 +395,28 @@
         }
 
         .initials {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 2.3rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #fff;
             text-shadow: 0 2px 8px rgba(0, 0, 0, .22);
             pointer-events: none;
         }
 
-
-        @keyframes opulse {
-            0%, 100% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
-            }
-            50% {
-                box-shadow: 0 0 0 7px rgba(34, 197, 94, .0);
-            }
-        }
-
         .name {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 1.78rem;
-            font-weight: 600;
+            font-weight: 700;
             line-height: 1.15;
             margin-bottom: 8px;
-            background: linear-gradient(135deg, var(--ink) 25%, var(--gold-dk) 100%);
+            background: linear-gradient(135deg, var(--ink) 25%, var(--accent-dk) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         [data-theme="dark"] .name {
-            background: linear-gradient(135deg, var(--ink) 20%, var(--gold) 100%);
+            background: linear-gradient(135deg, var(--ink) 20%, var(--accent) 100%);
             -webkit-background-clip: text;
             background-clip: text;
         }
@@ -460,14 +426,14 @@
             font-weight: 600;
             letter-spacing: .16em;
             text-transform: uppercase;
-            color: var(--gold);
+            color: var(--accent);
             margin-bottom: 5px;
         }
 
         .company-name {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: .84rem;
-            font-style: italic;
+            font-weight: 500;
             color: var(--ink2);
         }
 
@@ -484,15 +450,17 @@
         .div-line {
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-lt), transparent);
+            background: linear-gradient(90deg, transparent, var(--accent-lt), transparent);
         }
 
         .div-gem {
-            width: 6px;
-            height: 6px;
-            border: 1px solid var(--gold);
-            transform: rotate(45deg);
+            font-family: 'Space Grotesk', monospace;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -.02em;
             flex-shrink: 0;
+            opacity: .65;
         }
 
         /* ============================================================
@@ -504,10 +472,10 @@
         }
 
         .bio p {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: .86rem;
             line-height: 1.72;
-            font-style: italic;
+            font-weight: 400;
             color: var(--ink2);
         }
 
@@ -553,7 +521,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+            background: linear-gradient(135deg, var(--accent-dk), var(--accent));
             opacity: 0;
             transition: opacity .28s ease;
             z-index: 0;
@@ -576,9 +544,7 @@
         }
 
         @media (hover: none) {
-            .c-btn:hover {
-                transform: none;
-            }
+            .c-btn:hover { transform: none; }
         }
 
         .c-icon {
@@ -586,7 +552,7 @@
             z-index: 1;
             width: 19px;
             height: 19px;
-            color: var(--gold);
+            color: var(--accent);
             flex-shrink: 0;
             transition: color .28s;
         }
@@ -644,7 +610,7 @@
         .cta-btn {
             width: 100%;
             padding: 16px 20px;
-            background: linear-gradient(135deg, var(--gold-dk) 0%, var(--gold) 50%, var(--gold-sh) 100%);
+            background: linear-gradient(135deg, var(--accent-dk) 0%, var(--accent) 50%, var(--accent-lt) 100%);
             background-size: 200% auto;
             border: none;
             border-radius: var(--r-md);
@@ -657,13 +623,13 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 6px 24px rgba(201, 169, 110, .32);
+            box-shadow: 0 6px 24px rgba(79, 110, 247, .32);
             transition: all .4s ease;
         }
 
         .cta-btn:hover {
             background-position: right center;
-            box-shadow: 0 10px 34px rgba(201, 169, 110, .48);
+            box-shadow: 0 10px 34px rgba(79, 110, 247, .48);
             transform: translateY(-2px);
         }
 
@@ -709,43 +675,17 @@
             position: absolute;
             width: 13px;
             height: 13px;
-            border-color: var(--gold);
+            border-color: var(--accent);
             border-style: solid;
         }
 
-        .qr-c.tl {
-            top: 6px;
-            left: 6px;
-            border-width: 2px 0 0 2px;
-        }
+        .qr-c.tl { top: 6px;    left: 6px;   border-width: 2px 0 0 2px; }
+        .qr-c.tr { top: 6px;    right: 6px;  border-width: 2px 2px 0 0; }
+        .qr-c.bl { bottom: 6px; left: 6px;   border-width: 0 0 2px 2px; }
+        .qr-c.br { bottom: 6px; right: 6px;  border-width: 0 2px 2px 0; }
 
-        .qr-c.tr {
-            top: 6px;
-            right: 6px;
-            border-width: 2px 2px 0 0;
-        }
-
-        .qr-c.bl {
-            bottom: 6px;
-            left: 6px;
-            border-width: 0 0 2px 2px;
-        }
-
-        .qr-c.br {
-            bottom: 6px;
-            right: 6px;
-            border-width: 0 2px 2px 0;
-        }
-
-        #qr {
-            width: 140px;
-            height: 140px;
-        }
-
-        #qr canvas, #qr img {
-            width: 140px !important;
-            height: 140px !important;
-        }
+        #qr { width: 140px; height: 140px; }
+        #qr canvas, #qr img { width: 140px !important; height: 140px !important; }
 
         .qr-hint {
             margin-top: 11px;
@@ -753,30 +693,29 @@
             color: var(--ink3);
         }
 
-        /* NFC badge */
         .nfc-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             margin-top: 14px;
             padding: 6px 15px;
-            background: linear-gradient(135deg, rgba(201, 169, 110, .1), rgba(201, 169, 110, .04));
+            background: linear-gradient(135deg, rgba(79, 110, 247, .1), rgba(79, 110, 247, .04));
             border: 1px solid var(--border);
             border-radius: 100px;
             font-size: .66rem;
             font-weight: 500;
             letter-spacing: .08em;
-            color: var(--gold-dk);
+            color: var(--accent-dk);
         }
 
         [data-theme="dark"] .nfc-badge {
-            color: var(--gold);
+            color: var(--accent-lt);
         }
 
         .nfc-badge svg {
             width: 13px;
             height: 13px;
-            color: var(--gold);
+            color: var(--accent);
             flex-shrink: 0;
         }
 
@@ -795,7 +734,7 @@
         .foot svg {
             width: 14px;
             height: 14px;
-            color: var(--gold);
+            color: var(--accent);
         }
 
         .foot span {
@@ -822,7 +761,7 @@
      ================================================================ -->
 <div id="loader">
     <div class="load-mono" id="loader-abbr">NT</div>
-    <div class="load-sub" id="loader-hotel">Niklas Tyrakowski</div>
+    <div class="load-sub" id="loader-company">Tiplu GmbH</div>
     <div class="load-bar"></div>
 </div>
 
@@ -831,7 +770,7 @@
      ================================================================ -->
 <div class="bg">
     <div class="bg-grad"></div>
-    <!-- floating gold particles injected by JS -->
+    <!-- floating particles injected by JS -->
 </div>
 
 <!-- ================================================================
@@ -877,9 +816,8 @@
                     <img alt="Niklas Tyrakowski"
                          onerror="this.style.display='none';document.getElementById('portrait-initials').style.display='block'"
                          src="portrait.jpeg">
-                    <span class="initials" id="portrait-initials" style="display:none">BE</span>
+                    <span class="initials" id="portrait-initials" style="display:none">NT</span>
                 </div>
-                <div class="online-dot"></div>
             </div>
 
             <h1 class="name" id="card-name">Niklas Tyrakowski</h1>
@@ -890,14 +828,13 @@
         <!-- DIVIDER -->
         <div class="divider">
             <div class="div-line"></div>
-            <div class="div-gem"></div>
+            <div class="div-gem">&lt;/&gt;</div>
             <div class="div-line"></div>
         </div>
 
         <!-- BIO -->
         <div class="bio">
-            <p id="t-bio">„Creating memorable guest experiences through personalized hospitality and attention to
-                detail."</p>
+            <p id="t-bio">„Ich entwickle starke Softwareteams und verbinde technische Exzellenz mit klarer Führung – Code trifft Leadership."</p>
         </div>
 
         <!-- CONTACT BUTTONS -->
@@ -905,74 +842,128 @@
             <p class="sec-lbl" id="t-contact-lbl">Kontakt aufnehmen</p>
             <div class="c-grid">
 
+                <!-- Zeile 1: Tiplu-Kontakt -->
                 <!-- Phone -->
                 <a class="c-btn" href="tel:+494022711411">
-                <span class="c-icon">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
-                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
-                                 A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.41
-                                 A2 2 0 0 1 3.56 1h3a2 2 0 0 1 2 1.72
-                                 c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5
-                                 a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45
-                                 c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                </span>
+                    <span class="c-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
+                                     A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.41
+                                     A2 2 0 0 1 3.56 1h3a2 2 0 0 1 2 1.72
+                                     c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5
+                                     a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45
+                                     c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </span>
                     <span class="c-text">
-                    <span class="c-lbl" id="t-phone-lbl">Anrufen</span>
-                    <span class="c-sub">+49 40 22711411</span>
-                </span>
+                        <span class="c-lbl" id="t-phone-lbl">Anrufen</span>
+                        <span class="c-sub">+49 40 22711411</span>
+                    </span>
                 </a>
 
-                <!-- Email -->
-                <a class="c-btn" href="mailto:ma.alster@hoteldunord.hamburg">
-                <span class="c-icon">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
-                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4
-                                 c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                </span>
+                <!-- Website -->
+                <a class="c-btn" href="https://tiplu.de"
+                   rel="noopener noreferrer" target="_blank">
+                    <span class="c-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" x2="22" y1="12" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10
+                                     15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </span>
                     <span class="c-text">
-                    <span class="c-lbl">E-Mail</span>
-                    <span class="c-sub">ma.alster@hoteldunord.hamburg</span>
-                </span>
+                        <span class="c-lbl">Website</span>
+                        <span class="c-sub">tiplu.de</span>
+                    </span>
                 </a>
 
+                <!-- Zeile 2: E-Mails -->
+                <!-- Work Email -->
+                <a class="c-btn" href="mailto:n.tyrakowski@tiplu.de">
+                    <span class="c-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4
+                                     c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </span>
+                    <span class="c-text">
+                        <span class="c-lbl">E-Mail</span>
+                        <span class="c-sub">n.tyrakowski@tiplu.de</span>
+                    </span>
+                </a>
+
+                <!-- Private Email -->
+                <a class="c-btn" href="mailto:niklas@tyrakowski.de">
+                    <span class="c-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4
+                                     c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </span>
+                    <span class="c-text">
+                        <span class="c-lbl" id="t-private-lbl">Privat</span>
+                        <span class="c-sub">niklas@tyrakowski.de</span>
+                    </span>
+                </a>
+
+                <!-- Zeile 3: Soziale Netzwerke -->
                 <!-- LinkedIn -->
-                <a class="c-btn" href="https://de.linkedin.com/in/barbara-els%C3%A4%C3%9Fer-372939210"
+                <a class="c-btn" href="https://www.linkedin.com/in/niklas-tyrakowski"
                    rel="noopener noreferrer" target="_blank">
-                <span class="c-icon">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
-                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2
-                                 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                        <rect height="12" width="4" x="2" y="9"/>
-                        <circle cx="4" cy="4" r="2"/>
-                    </svg>
-                </span>
+                    <span class="c-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2
+                                     2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect height="12" width="4" x="2" y="9"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </span>
                     <span class="c-text">
-                    <span class="c-lbl">LinkedIn</span>
-                    <span class="c-sub">barbara-elsaesser</span>
-                </span>
+                        <span class="c-lbl">LinkedIn</span>
+                        <span class="c-sub">niklas-tyrakowski</span>
+                    </span>
                 </a>
 
-                <!-- Instagram -->
-                <a class="c-btn" href="https://www.instagram.com/hoteldunord_alster/"
+                <!-- XING -->
+                <a class="c-btn" href="https://www.xing.com/profile/Niklas_Tyrakowski"
                    rel="noopener noreferrer" target="_blank">
-                <span class="c-icon">
-                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
-                         stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
-                        <rect height="20" rx="5" ry="5" width="20" x="2" y="2"/>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-                    </svg>
-                </span>
+                    <span class="c-icon">
+                        <svg fill="currentColor" stroke="none" viewBox="0 0 24 24">
+                            <path d="M17.48 1h-3.6c-.38 0-.67.22-.8.54L7.44 12.38l4.2 7.82c.13.3.42.52.8.52h3.6c.26 0 .48-.13.6-.36.12-.22.11-.49-.02-.7L12.3 12.38 18.1 1.7c.13-.21.14-.48.02-.7C18 1.13 17.74 1 17.48 1zM3.2 5.75H.52c-.26 0-.48.13-.6.36-.12.22-.11.49.02.7l2.43 4.54-3.86 7.16c-.13.21-.14.48-.02.7.12.23.34.36.6.36H2.15c.38 0 .67-.22.8-.54l3.86-7.16-2.43-4.54c-.13-.3-.42-.52-.8-.52h-.38z"/>
+                        </svg>
+                    </span>
                     <span class="c-text">
-                    <span class="c-lbl">Instagram</span>
-                    <span class="c-sub">@hoteldunord_alster</span>
-                </span>
+                        <span class="c-lbl">XING</span>
+                        <span class="c-sub">Niklas_Tyrakowski</span>
+                    </span>
+                </a>
+
+                <!-- Zeile 4: GitHub (volle Breite) -->
+                <a class="c-btn wide" href="https://github.com/TyraBite"
+                   rel="noopener noreferrer" target="_blank">
+                    <span class="c-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61
+                                     c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77
+                                     5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0
+                                     C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77
+                                     a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7
+                                     A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </span>
+                    <span class="c-text">
+                        <span class="c-lbl">GitHub</span>
+                        <span class="c-sub">github.com/TyraBite</span>
+                    </span>
                 </a>
 
             </div>
@@ -1004,23 +995,23 @@
             </div>
             <p class="qr-hint" id="t-qr-hint">QR-Code scannen · digitale Visitenkarte</p>
             <div>
-            <span class="nfc-badge">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round"
-                     stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M12 2a10 10 0 1 0 0 20"/>
-                    <path d="M12 6a6 6 0 0 0 0 12"/>
-                    <circle cx="12" cy="12" fill="currentColor" r="2" stroke="none"/>
-                </svg>
-                <span id="t-nfc">NFC-Ready · Tap to Connect</span>
-            </span>
+                <span class="nfc-badge">
+                    <svg fill="none" stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 2a10 10 0 1 0 0 20"/>
+                        <path d="M12 6a6 6 0 0 0 0 12"/>
+                        <circle cx="12" cy="12" fill="currentColor" r="2" stroke="none"/>
+                    </svg>
+                    <span id="t-nfc">NFC-Ready · Tap to Connect</span>
+                </span>
             </div>
         </div>
 
         <!-- FOOTER -->
         <div class="foot">
             <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02
-                             12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
+                <polyline points="16,18 22,12 16,6"/>
+                <polyline points="8,6 2,12 8,18"/>
             </svg>
             <span id="t-footer">Tiplu GmbH</span>
         </div>
@@ -1028,59 +1019,49 @@
     </div><!-- /.card -->
 </div><!-- /.wrap -->
 
-<!-- ================================================================
-     QR CODE LIBRARY (qrcodejs — MIT License)
-     Für echten Offline-Betrieb: Datei herunterladen und lokal einbinden.
-     For true offline use: download file and serve locally instead.
-     https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
-     ================================================================ -->
+<!-- QR CODE LIBRARY (qrcodejs — MIT License) -->
 <script crossorigin="anonymous"
-        referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        referrerpolicy="no-referrer"
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
     /* ================================================================
        CONFIGURATION — Alle Werte hier anpassen / Edit all values here
        ================================================================ */
     const CONFIG = {
-        name: 'Niklas Tyrakowski',
-        firstName: 'Barbara',
-        lastName: 'Elsäßer',
-        title: 'Junior Guest Experience Manager',
-        hotel: 'Tiplu GmbH',
-        phone: '+49 40 22711411',
-        email: 'ma.alster@hoteldunord.hamburg',
-        linkedin: 'https://de.linkedin.com/in/barbara-els%C3%A4%C3%9Fer-372939210',
-        instagram: 'https://www.instagram.com/hoteldunord_alster/',
-        address: 'Hofweg 75, 22085 Hamburg, Germany',
-        website: 'https://hoteldunord.hamburg/alster/',
-        cardUrl: window.location.href,
+        name:      'Niklas Tyrakowski',
+        firstName: 'Niklas',
+        lastName:  'Tyrakowski',
+        title:     'Teamleiter Softwareentwicklung',
+        company:   'Tiplu GmbH',
+        phone:     '+49 40 22711411',
+        email:     'n.tyrakowski@tiplu.de',
+        linkedin:     'https://www.linkedin.com/in/niklas-tyrakowski',
+        github:       'https://github.com/TyraBite',
+        xing:         'https://www.xing.com/profile/Niklas_Tyrakowski',
+        emailPrivate: 'niklas@tyrakowski.de',
+        address:      'Hamburg, Germany',
+        website:   'https://tiplu.de',
+        cardUrl:   window.location.href,
     };
 
     /* ================================================================
        METADATA — Fills <head> tags and loader from CONFIG
        ================================================================ */
     (function applyMetadata() {
-        const bioText = 'Creating memorable guest experiences through personalized hospitality.';
+        const bioText = 'Teamleiter Softwareentwicklung bei Tiplu GmbH – technische Exzellenz trifft Leadership.';
 
-        // Derive a short hotel abbreviation from words longer than 2 chars
-        const abbr = CONFIG.hotel
-            .split(' ')
-            .filter(w => w.length > 2)
-            .map(w => w[0].toUpperCase())
-            .join('');
-
-        document.title = `${CONFIG.name} | ${CONFIG.hotel}`;
-        document.getElementById('page-title').textContent = `${CONFIG.name} | ${CONFIG.hotel}`;
-        document.getElementById('meta-description').content = `${CONFIG.name} – ${CONFIG.title} · ${CONFIG.hotel}`;
-        document.getElementById('meta-og-title').content = `${CONFIG.name} | ${CONFIG.hotel}`;
-        document.getElementById('meta-og-description').content = bioText;
-        document.getElementById('loader-hotel').textContent = CONFIG.hotel;
-        document.getElementById('card-name').textContent = CONFIG.name;
-        document.getElementById('card-hotel').textContent = CONFIG.hotel;
-        // Chip and footer use the same value — set directly so no dependency on setLang/T
-        document.getElementById('t-chip').textContent = CONFIG.hotel;
-        document.getElementById('t-title').textContent = CONFIG.title;
-        document.getElementById('t-footer').textContent = `${CONFIG.hotel}`;
+        document.title = `${CONFIG.name} | ${CONFIG.company}`;
+        document.getElementById('page-title').textContent       = `${CONFIG.name} | ${CONFIG.company}`;
+        document.getElementById('meta-description').content     = `${CONFIG.name} – ${CONFIG.title} · ${CONFIG.company}`;
+        document.getElementById('meta-og-title').content        = `${CONFIG.name} | ${CONFIG.company}`;
+        document.getElementById('meta-og-description').content  = bioText;
+        document.getElementById('loader-company').textContent   = CONFIG.company;
+        document.getElementById('card-name').textContent        = CONFIG.name;
+        document.getElementById('card-company').textContent     = CONFIG.company;
+        document.getElementById('t-chip').textContent           = CONFIG.company;
+        document.getElementById('t-title').textContent          = CONFIG.title;
+        document.getElementById('t-footer').textContent         = CONFIG.company;
     })();
 
     /* ================================================================
@@ -1088,28 +1069,30 @@
        ================================================================ */
     const T = {
         de: {
-            'chip': CONFIG.hotel,
-            'title': CONFIG.title,
-            'bio': '„Creating memorable guest experiences through personalized hospitality and attention to detail."',
+            'chip':        CONFIG.company,
+            'title':       CONFIG.title,
+            'bio':         '„Ich entwickle starke Softwareteams und verbinde technische Exzellenz mit klarer Führung – Code trifft Leadership."',
             'contact-lbl': 'Kontakt aufnehmen',
-            'phone-lbl': 'Anrufen',
-            'cta': 'Kontakt speichern',
-            'qr-lbl': 'Visitenkarte teilen',
-            'qr-hint': 'QR-Code scannen · digitale Visitenkarte',
-            'nfc': 'NFC-Ready · Tap to Connect',
-            'footer': `${CONFIG.hotel}`,
+            'phone-lbl':   'Anrufen',
+            'private-lbl': 'Privat',
+            'cta':         'Kontakt speichern',
+            'qr-lbl':      'Visitenkarte teilen',
+            'qr-hint':     'QR-Code scannen · digitale Visitenkarte',
+            'nfc':         'NFC-Ready · Tap to Connect',
+            'footer':      CONFIG.company,
         },
         en: {
-            'chip': CONFIG.hotel,
-            'title': CONFIG.title,
-            'bio': '"Creating memorable guest experiences through personalized hospitality and attention to detail."',
+            'chip':        CONFIG.company,
+            'title':       CONFIG.title,
+            'bio':         '"Building high-performance software teams through technical excellence, clear vision, and a passion for clean code."',
             'contact-lbl': 'Get in touch',
-            'phone-lbl': 'Call me',
-            'cta': 'Save Contact',
-            'qr-lbl': 'Share Business Card',
-            'qr-hint': 'Scan QR code · digital business card',
-            'nfc': 'NFC-Ready · Tap to Connect',
-            'footer': `${CONFIG.hotel}`,
+            'phone-lbl':   'Call me',
+            'private-lbl': 'Personal',
+            'cta':         'Save Contact',
+            'qr-lbl':      'Share Business Card',
+            'qr-hint':     'Scan QR code · digital business card',
+            'nfc':         'NFC-Ready · Tap to Connect',
+            'footer':      CONFIG.company,
         },
     };
 
@@ -1133,32 +1116,25 @@
        ================================================================ */
     function applyTheme(isDark) {
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        document.getElementById('icon-sun').style.display = isDark ? 'none' : '';
+        document.getElementById('icon-sun').style.display  = isDark ? 'none' : '';
         document.getElementById('icon-moon').style.display = isDark ? '' : 'none';
     }
 
     function toggleTheme() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         applyTheme(!isDark);
-        try {
-            localStorage.setItem('gp-theme', !isDark ? 'dark' : 'light');
-        } catch (_) {
-        }
+        try { localStorage.setItem('gp-theme', !isDark ? 'dark' : 'light'); } catch (_) {}
     }
 
-    // Sync icons to whatever the head-script already set, then watch for system changes
     (function () {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         applyTheme(isDark);
-
-        // Follow system changes only when the user hasn't made a manual choice
         try {
             const mq = window.matchMedia('(prefers-color-scheme: dark)');
             mq.addEventListener('change', e => {
                 if (!localStorage.getItem('gp-theme')) applyTheme(e.matches);
             });
-        } catch (_) {
-        }
+        } catch (_) {}
     })();
 
     /* ================================================================
@@ -1171,22 +1147,24 @@
             `FN:${CONFIG.name}`,
             `N:${CONFIG.lastName};${CONFIG.firstName};;;`,
             `TITLE:${CONFIG.title}`,
-            `ORG:${CONFIG.hotel}`,
+            `ORG:${CONFIG.company}`,
             `TEL;TYPE=CELL,VOICE:${CONFIG.phone}`,
             `EMAIL;TYPE=WORK:${CONFIG.email}`,
+            `EMAIL;TYPE=HOME:${CONFIG.emailPrivate}`,
             `URL:${CONFIG.website}`,
             `ADR;TYPE=WORK:;;${CONFIG.address};;;;`,
             `X-SOCIALPROFILE;type=linkedin:${CONFIG.linkedin}`,
-            `X-SOCIALPROFILE;type=instagram:${CONFIG.instagram}`,
-            `NOTE:${CONFIG.title} · ${CONFIG.hotel}`,
+            `X-SOCIALPROFILE;type=github:${CONFIG.github}`,
+            `X-SOCIALPROFILE;type=xing:${CONFIG.xing}`,
+            `NOTE:${CONFIG.title} · ${CONFIG.company}`,
             'END:VCARD',
         ].join('\r\n');
 
         const blob = new Blob([vcard], {type: 'text/vcard;charset=utf-8'});
-        const url = URL.createObjectURL(blob);
-        const a = Object.assign(document.createElement('a'), {
-            href: url,
-            download: 'Barbara_Elsaesser_HDNA.vcf',
+        const url  = URL.createObjectURL(blob);
+        const a    = Object.assign(document.createElement('a'), {
+            href:     url,
+            download: 'Niklas_Tyrakowski_Tiplu.vcf',
         });
         document.body.appendChild(a);
         a.click();
@@ -1201,22 +1179,21 @@
         const el = document.getElementById('qr');
         if (typeof QRCode !== 'undefined') {
             new QRCode(el, {
-                text: CONFIG.cardUrl,
-                width: 140,
-                height: 140,
-                colorDark: '#1C1C1E',
-                colorLight: '#FFFFFF',
+                text:         CONFIG.cardUrl,
+                width:        140,
+                height:       140,
+                colorDark:    '#0F1224',
+                colorLight:   '#FFFFFF',
                 correctLevel: QRCode.CorrectLevel.H,
             });
         } else {
-            // Fallback when offline and CDN not cached
             el.innerHTML = `
             <div style="width:140px;height:140px;display:flex;flex-direction:column;
                         align-items:center;justify-content:center;gap:6px;
                         font-family:Inter,sans-serif;font-size:.6rem;
-                        color:#9E9A96;text-align:center;line-height:1.5;">
+                        color:#8890B8;text-align:center;line-height:1.5;">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
-                     stroke="#C9A96E" stroke-width="1.5">
+                     stroke="#4F6EF7" stroke-width="1.5">
                     <rect x="3" y="3" width="7" height="7" rx="1"/>
                     <rect x="14" y="3" width="7" height="7" rx="1"/>
                     <rect x="3" y="14" width="7" height="7" rx="1"/>
@@ -1236,9 +1213,9 @@
     function createParticles() {
         const bg = document.querySelector('.bg');
         for (let i = 0; i < 20; i++) {
-            const p = document.createElement('div');
+            const p    = document.createElement('div');
             p.className = 'ptcl';
-            const size = (Math.random() * 2.5 + 1.2).toFixed(1);
+            const size  = (Math.random() * 2.5 + 1.2).toFixed(1);
             p.style.cssText = [
                 `width:${size}px`,
                 `height:${size}px`,
@@ -1251,14 +1228,12 @@
     }
 
     /* ================================================================
-       INIT — runs after page load
+       INIT
        ================================================================ */
     window.addEventListener('load', () => {
-        setLang(currentLang); // applies all remaining translation keys from CONFIG
+        setLang(currentLang);
         createParticles();
         generateQR();
-
-        // Hide loading screen after brief brand moment
         setTimeout(() => {
             document.getElementById('loader').classList.add('out');
         }, 1700);
